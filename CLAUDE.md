@@ -75,6 +75,27 @@ Applies to any documentation Claude writes: README files, docs/, ADRs, PR descri
 - **(SHOULD)** Avoid adding large comments into self explanatory functions and code.
 - **(MUST)** Be precise and simple when adding comments. Don't over-explain. Must be simple!
 
+# Generics & Reuse
+
+Use what exists before writing a loop or helper:
+
+| Need | Use |
+|---|---|
+| Map / key-by / group / dedup a slice | `samber/lo` (`Map`, `MapErr`, `KeyBy`, `GroupBy`, `UniqBy`, `Uniq`), `slices`, `maps` |
+| Pointer to a value / value of a pointer | `new(expr)` / `lo.FromPtr` |
+| Singleton | `var xInstance = sync.OnceValue(func() *X {...})` + `func NewX() *X { return xInstance() }` |
+| JSON array column | `models.JSONList[E]`, builtin `E` only (easyjson can't generate a package-local `E`) |
+| Handler returning a service result | `return rpc(h.svc.X(ctx, req))`; wrapped: `x, err := ...` then `return rpc(&pb.XList{Items: x}, err)` |
+| Repository read at a function's tail | `findAll[T]`, `first[T]`, `scanRows[R]`, `pluck[V]`, `count`, `exists` in `repository/query.go` |
+| Model ↔ proto | `marshal.GormToProto` / `GormToProtoList` / `ProtoToGorm` |
+
+- **(SHOULD)** Add a generic only when 3+ call sites share the shape; prefer package-level functions over generic methods.
+- **(SHOULD NOT)** Wrap a multi-line struct-literal loop in `lo.Map`, or build generic CRUD services, upsert or lock wrappers: their bodies differ too much.
+- **(MUST)** A refactor keeps results identical: nil vs empty slice, last-wins map keys, named types, error codes, and `errors.Is` (`errs.AddErr` keeps the cause as text only).
+- **(NEVER)** Drop or rewrite log lines in a refactor. Remove a log only when another log covers it on every path (e.g. handler error logs vs `LogInterceptor`), as its own PR.
+- **(MUST)** Put behaviour changes (error codes, logs) in their own stack layer, above the pure refactor.
+- **(SHOULD)** For 20+ mechanical sites, use a temporary type-aware rewriter (`go/packages`): dry-run, review the diff, delete the tool before committing.
+
 # Logging & Observability
 
 - **(MUST)** Structured logging (`sirupsen/logrus`) with levels and consistent fields.
