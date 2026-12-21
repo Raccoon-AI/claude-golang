@@ -1,10 +1,9 @@
 # claude-golang
 
-Shared Claude Code configuration for Raccoon AI Go backends. Mounted as the `.claude/` submodule in consuming repos.
+Shared Claude Code skills and settings for Raccoon AI Go backends. Mounted as the `.claude/` submodule in consuming repos. Repo instructions live in each repo's own `AGENTS.md`.
 
 ## Contents
 
-- `CLAUDE.md` — project instructions loaded by Claude Code (GitNexus workflow rules)
 - `settings.json` — enables the `cc-skills-golang@samber` plugin (Go best-practice skills)
 - `skills/gitnexus/` — GitNexus code-intelligence skills (exploring, impact analysis, debugging, refactoring, PR review)
 - `skills/modernize-go/` — apply idiomatic Go rewrites via `go fix`
