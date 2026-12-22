@@ -4,7 +4,8 @@ Shared Claude Code skills and settings for Raccoon AI Go backends. Mounted as th
 
 ## Contents
 
-- `settings.json` — enables the `cc-skills-golang@samber` plugin (Go best-practice skills)
+- `settings.json` — enables the `cc-skills-golang@samber` plugin (Go best-practice skills) and the hooks below
+- `hooks/` — gofmt after each Go edit; build + vet of changed packages before Claude stops; locked tests (list paths in `<git dir>/locked-tests` for a fix task, delete the file after). Self-test: `bash hooks/test.sh`. Needs `jq`
 - `skills/gitnexus/` — GitNexus code-intelligence skills (exploring, impact analysis, debugging, refactoring, PR review)
 - `skills/modernize-go/` — apply idiomatic Go rewrites via `go fix`
 - `skills/regenerate-easyjson/` — regenerate easyjson marshalers for DB models
