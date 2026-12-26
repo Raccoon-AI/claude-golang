@@ -8,6 +8,7 @@ Shared Claude Code skills and settings for Raccoon AI Go backends. Mounted as th
 - `hooks/` — gofmt after each Go edit; build + vet of changed packages before Claude stops; locked tests (list paths in `<git dir>/locked-tests` for a fix task, delete the file after). Self-test: `bash hooks/test.sh`. Needs `jq`
 - `skills/gitnexus/` — GitNexus code-intelligence skills (exploring, impact analysis, debugging, refactoring, PR review)
 - `skills/modernize-go/` — apply idiomatic Go rewrites via `go fix`
+- `skills/pr-description/` — rewrite PR descriptions into a short summary plus a file-by-file review order
 - `skills/regenerate-easyjson/` — regenerate easyjson marshalers for DB models
 - `skills/regenerate-proto/` — regenerate protobuf / Connect-Go code
 
